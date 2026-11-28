@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="business-process-analysis" modified="2026-11-27T15:50:39+08:00" agent="business-process-analysis" version="0.1.0">
+  <diagram id="bpa-page" name="订单创建">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="1250" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lane-customer" value="买家" style="swimlane;html=1;startSize=36;horizontal=1;collapsible=0;fillColor=none;strokeColor=#999999;rounded=0;fontStyle=1;fontSize=13;" vertex="1" parent="1" data-model-lane="customer">
+          <mxGeometry x="40" y="78" width="240" height="1032" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-order" value="订单服务" style="swimlane;html=1;startSize=36;horizontal=1;collapsible=0;fillColor=none;strokeColor=#999999;rounded=0;fontStyle=1;fontSize=13;" vertex="1" parent="1" data-model-lane="order">
+          <mxGeometry x="304" y="78" width="240" height="1032" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-inventory" value="库存" style="swimlane;html=1;startSize=36;horizontal=1;collapsible=0;fillColor=none;strokeColor=#999999;rounded=0;fontStyle=1;fontSize=13;" vertex="1" parent="1" data-model-lane="inventory">
+          <mxGeometry x="568" y="78" width="240" height="1032" as="geometry" />
+        </mxCell>
+        <mxCell id="n-start" value="提交订单" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="lane-customer" data-model-id="start" data-model-type="start" data-source-label="提交订单" data-source-style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" data-status="normal">
+          <mxGeometry x="70" y="66" width="160" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="n-validate" value="校验商品行" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="lane-order" data-model-id="validate" data-model-type="process" data-source-label="校验商品行" data-source-style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" data-status="normal">
+          <mxGeometry x="70" y="176" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n-load" value="加载商品/校验状态" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="lane-order" data-model-id="load" data-model-type="process" data-source-label="加载商品/校验状态" data-source-style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" data-status="normal">
+          <mxGeometry x="70" y="300" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n-stock_ok" value="库存充足？" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="lane-order" data-model-id="stock_ok" data-model-type="decision" data-source-label="库存充足？" data-source-style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" data-status="normal">
+          <mxGeometry x="70" y="424" width="180" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="n-calc" value="计算订单金额" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="lane-order" data-model-id="calc" data-model-type="process" data-source-label="计算订单金额" data-source-style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" data-status="normal">
+          <mxGeometry x="70" y="574" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n-create" value="创建 PENDING 订单" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="lane-order" data-model-id="create" data-model-type="process" data-source-label="创建 PENDING 订单" data-source-style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" data-status="normal">
+          <mxGeometry x="70" y="698" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n-reserve" value="预占库存/扣减库存" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="lane-inventory" data-model-id="reserve" data-model-type="process" data-source-label="预占库存/扣减库存" data-source-style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" data-status="normal">
+          <mxGeometry x="70" y="822" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n-success" value="订单创建成功" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="lane-customer" data-model-id="success" data-model-type="end" data-source-label="订单创建成功" data-source-style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" data-status="normal">
+          <mxGeometry x="70" y="946" width="160" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="n-reject" value="拒绝下单" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;dashed=1;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#b85450;" vertex="1" parent="lane-customer" data-model-id="reject" data-model-type="end" data-source-label="拒绝下单" data-source-style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;dashed=1;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#b85450;" data-status="exception">
+          <mxGeometry x="70" y="705" width="160" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="e-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endSize=8;labelBackgroundColor=#ffffff;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-start" target="n-validate" data-model-id="e1" data-kind="normal" data-source-label="" data-source-style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endSize=8;labelBackgroundColor=#ffffff;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="e-e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endSize=8;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-validate" target="n-load" data-model-id="e2" data-kind="normal" data-source-label="" data-source-style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endSize=8;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="e-e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endSize=8;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-load" target="n-stock_ok" data-model-id="e3" data-kind="normal" data-source-label="" data-source-style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endSize=8;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="e-e4" value="是" style="edgeStyle=none;html=1;endArrow=block;endSize=8;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.75;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-stock_ok" target="n-calc" data-model-id="e4" data-kind="normal" data-source-label="是" data-source-style="edgeStyle=none;html=1;endArrow=block;endSize=8;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.75;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="e-e5" value="否" style="edgeStyle=none;html=1;endArrow=block;endSize=8;labelBackgroundColor=#ffffff;fontSize=11;dashed=1;strokeColor=#b85450;fontColor=#b85450;exitX=0.25;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-stock_ok" target="n-reject" data-model-id="e5" data-kind="exception" data-source-label="否" data-source-style="edgeStyle=none;html=1;endArrow=block;endSize=8;labelBackgroundColor=#ffffff;fontSize=11;dashed=1;strokeColor=#b85450;fontColor=#b85450;exitX=0.25;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="e-e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endSize=8;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-calc" target="n-create" data-model-id="e6" data-kind="normal" data-source-label="" data-source-style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endSize=8;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="e-e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endSize=8;labelBackgroundColor=#ffffff;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-create" target="n-reserve" data-model-id="e7" data-kind="normal" data-source-label="" data-source-style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endSize=8;labelBackgroundColor=#ffffff;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="e-e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endSize=8;labelBackgroundColor=#ffffff;fontSize=11;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n-reserve" target="n-success" data-model-id="e8" data-kind="normal" data-source-label="" data-source-style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endSize=8;labelBackgroundColor=#ffffff;fontSize=11;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="bpa-title" value="订单创建 · 功能流程 · baseline" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#17202a;" vertex="1" parent="1"><mxGeometry x="40" y="16" width="820" height="34" as="geometry" /></mxCell>
+        <mxCell id="bpa-legend" value="图例： 绿=开始/结束 · 蓝=业务步骤 · 黄=判断 · 红虚线=异常" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#555555;" vertex="1" parent="1"><mxGeometry x="40" y="1170" width="820" height="22" as="geometry" /></mxCell>
+        <mxCell id="bpa-footer" value="生成：business-process-analysis · 2026-11-27 · model cb8cb67e4b37078b · 可手动编辑；再次同步会保留手工调整" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#888888;" vertex="1" parent="1"><mxGeometry x="40" y="1196" width="820" height="20" as="geometry" /></mxCell>
+        <mxCell id="bpa-meta" value="" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;visible=0;" vertex="1" parent="1" data-bpa-model-hash="cb8cb67e4b37078b"><mxGeometry x="0" y="0" width="10" height="10" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

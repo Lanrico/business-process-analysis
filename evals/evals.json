@@ -1,0 +1,60 @@
+{
+  "skill_name": "business-process-analysis",
+  "evals": [
+    {
+      "id": 0,
+      "eval_name": "init-mini-shop",
+      "prompt": "项目在 bpa-workspace/fixtures/mini-shop-init。请用 business-process-analysis 技能初始化这个项目的业务流程分析：识别项目背景、技术栈、业务模块和功能（只做盘点，不深入分析），建立项目级文档和总体业务流程图。不要修改业务代码。完成后告诉我生成了哪些文件、模块/功能清单，以及下一步建议。",
+      "expected_output": "在项目内生成 docs/business-process/：README.md、project.md、project-flow.drawio、glossary.md，以及每个业务模块的 module.md/module-flow.drawio。project.md 的功能清单只到模块/功能候选，功能状态为 todo，不写深度功能分析。图可解析，模块节点链接到模块图。",
+      "files": [],
+      "expectations": [
+        "项目内存在 docs/business-process/project.md，且 frontmatter 的 bpa_schema 为 bpa/project/v1",
+        "存在 docs/business-process/project-flow.drawio，且是合法 drawio XML（含 mxGraphModel/root）",
+        "project.md 的清单至少列出 3 个业务模块和 5 个功能候选，且功能状态为 todo",
+        "存在至少一个 modules/<module>/module.md 和对应 module-flow.drawio",
+        "项目图中的模块节点带 link，且链接目标文件存在",
+        "没有创建带完整 11+ 章节的深度功能文档（初始化只做盘点）",
+        "生成了 docs/business-process/README.md 和 glossary.md",
+        "没有修改 app/ 下的业务代码"
+      ]
+    },
+    {
+      "id": 1,
+      "eval_name": "stock-order-create",
+      "prompt": "项目在 bpa-workspace/fixtures/mini-shop-stock，已经完成初始化。请用 business-process-analysis 技能分析“订单创建”这个业务功能：阅读相关代码，梳理业务目标、触发入口、角色、前置条件、主流程、决策规则、异常、状态与数据变化、代码位置，生成功能文档和可编辑 draw.io 流程图，并更新模块/项目索引。不要分析无关功能。",
+      "expected_output": "在 modules/orders/features/ 下生成/更新 order-create.md 和 order-create.drawio。文档覆盖业务目标、入口、角色、前置条件、主流程、决策规则、异常、状态/数据、代码地图、未确认问题；图含开始/结束/判断/异常路径，且通过结构校验。模块/项目清单状态更新为 diagrammed。",
+      "files": [],
+      "expectations": [
+        "存在 docs/business-process/modules/orders/features/order-create.md，frontmatter 的 bpa_feature 为 order-create 且 bpa_status 为 diagrammed",
+        "功能文档包含业务目标、主流程、决策规则、异常、代码地图、未确认问题等章节",
+        "存在 order-create.drawio，且是合法、无压缩的 drawio XML",
+        "流程图中至少包含开始、结束、判断节点和至少一条异常/失败路径",
+        "render_flow.py check 通过（无 error）",
+        "文档内嵌流程图模型与 .drawio 的 data-bpa-model-hash 一致（图由模型生成/同步）",
+        "drawio 图中的节点/边没有悬空端点或重复 ID",
+        "模块/项目清单中 order-create 的状态已更新为已出图/diagrammed",
+        "没有修改 app/ 下的业务代码"
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "incremental-coupon",
+      "prompt": "项目在 bpa-workspace/fixtures/mini-shop-incremental。本次迭代需求见 docs/iterations/2026-11-coupon.md，代码变更范围是 git diff HEAD~1..HEAD。请用 business-process-analysis 技能做增量分析：找出受影响的业务功能，先给出更新计划（视为已确认，直接执行），然后更新相关文档和流程图。要求保留用户对 order-create.drawio 的已有手工调整，不改无关功能。",
+      "expected_output": "输出增量更新计划；更新 order-create 和 payment-refund 的文档/流程图；新增优惠券相关步骤/分支和退款窗口 14 天；保留手工移动的节点、手工改的标签和手工备注 cell；更新 frontmatter 的日期/迭代/基线；写 iterations/ 记录；不改无关功能。",
+      "files": [],
+      "expectations": [
+        "输出中包含增量更新计划，列出受影响功能（至少 order-create、payment-refund）和未覆盖变更",
+        "order-create.md 记录了优惠券校验/折扣规则，order-create.drawio 出现优惠券相关节点/边",
+        "payment-refund.md 的退款窗口更新为 14 天，payment-refund.drawio 的窗口标签同步更新",
+        "order-create / payment-refund 的文档模型与 .drawio 的 data-bpa-model-hash 一致（同步而不是手改图）",
+        "order-create.drawio 中手工移动的 validate 节点位置（x=300,y=55 相对其泳道）保留",
+        "order-create.drawio 中手工标签“校验商品行（人工调整）”保留",
+        "order-create.drawio 中手工新增的 manual-note cell 保留",
+        "存在 docs/business-process/iterations/ 下的本次迭代记录，含输入/diff/影响/未覆盖项",
+        "order-create.md 和 payment-refund.md 的 bpa_last_iteration 为 2026-11，bpa_baseline 更新到迭代 HEAD",
+        "无关功能（order-cancel、product-list 等）的文档没有被实质性改写",
+        "index_status.py --check 无断链，且没有修改 app/ 下的业务代码"
+      ]
+    }
+  ]
+}

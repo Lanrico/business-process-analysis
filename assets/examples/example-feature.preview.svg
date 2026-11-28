@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1250" viewBox="0 0 900 1250" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<defs>
+<marker id="arrow-normal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#65717e" /></marker>
+<marker id="arrow-exception" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b85450" /></marker>
+<marker id="arrow-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#666666" /></marker>
+</defs>
+<rect x="0" y="0" width="900" height="1250" fill="#ffffff" />
+<rect x="40" y="78" width="240" height="1032" fill="none" stroke="#999999" stroke-width="1.2" stroke-dasharray="6 4" />
+<text x="52" y="101" font-size="13" font-weight="600" fill="#555555">买家</text>
+<rect x="304" y="78" width="240" height="1032" fill="none" stroke="#999999" stroke-width="1.2" stroke-dasharray="6 4" />
+<text x="316" y="101" font-size="13" font-weight="600" fill="#555555">订单服务</text>
+<rect x="568" y="78" width="240" height="1032" fill="none" stroke="#999999" stroke-width="1.2" stroke-dasharray="6 4" />
+<text x="580" y="101" font-size="13" font-weight="600" fill="#555555">库存</text>
+<polyline points="270,172 322,172 322,289 374,289" fill="none" stroke="#65717e" stroke-width="1.6" marker-end="url(#arrow-normal)" />
+<polyline points="464,324 464,351 464,351 464,378" fill="none" stroke="#65717e" stroke-width="1.6" marker-end="url(#arrow-normal)" />
+<polyline points="464,448 464,475 464,475 464,502" fill="none" stroke="#65717e" stroke-width="1.6" marker-end="url(#arrow-normal)" />
+<polyline points="509,574 464,652" fill="none" stroke="#65717e" stroke-width="1.6" marker-end="url(#arrow-normal)" /><text x="486" y="609" text-anchor="middle" font-size="11" fill="#65717e" stroke="#ffffff" stroke-width="3" paint-order="stroke">是</text>
+<polyline points="419,574 190,783" fill="none" stroke="#b85450" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrow-exception)" /><text x="304" y="674" text-anchor="middle" font-size="11" fill="#b85450" stroke="#ffffff" stroke-width="3" paint-order="stroke">否</text>
+<polyline points="464,722 464,749 464,749 464,776" fill="none" stroke="#65717e" stroke-width="1.6" marker-end="url(#arrow-normal)" />
+<polyline points="554,811 596,811 596,935 638,935" fill="none" stroke="#65717e" stroke-width="1.6" marker-end="url(#arrow-normal)" />
+<polyline points="638,935 454,935 454,1052 270,1052" fill="none" stroke="#65717e" stroke-width="1.6" marker-end="url(#arrow-normal)" />
+<ellipse cx="190" cy="172" rx="80" ry="28" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/><text x="190" y="176" text-anchor="middle" font-size="12" fill="#17202a">提交订单</text>
+<rect x="374" y="254" width="180" height="70" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/><text x="464" y="293" text-anchor="middle" font-size="12" fill="#17202a">校验商品行</text>
+<rect x="374" y="378" width="180" height="70" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/><text x="464" y="417" text-anchor="middle" font-size="12" fill="#17202a">加载商品/校验状态</text>
+<polygon points="464,502 554,550 464,598 374,550" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5"/><text x="464" y="554" text-anchor="middle" font-size="12" fill="#17202a">库存充足？</text>
+<rect x="374" y="652" width="180" height="70" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/><text x="464" y="691" text-anchor="middle" font-size="12" fill="#17202a">计算订单金额</text>
+<rect x="374" y="776" width="180" height="70" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/><text x="464" y="815" text-anchor="middle" font-size="12" fill="#17202a">创建 PENDING 订单</text>
+<rect x="638" y="900" width="180" height="70" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/><text x="728" y="939" text-anchor="middle" font-size="12" fill="#17202a">预占库存/扣减库存</text>
+<ellipse cx="190" cy="1052" rx="80" ry="28" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/><text x="190" y="1056" text-anchor="middle" font-size="12" fill="#17202a">订单创建成功</text>
+<ellipse cx="190" cy="811" rx="80" ry="28" fill="#f8cecc" stroke="#b85450" stroke-width="1.5" stroke-dasharray="6 4"/><text x="190" y="815" text-anchor="middle" font-size="12" fill="#17202a">拒绝下单</text>
+<text x="40" y="40" font-size="20" font-weight="700" fill="#17202a">订单创建 · 功能流程 · baseline</text>
+<text x="40" y="1178" font-size="11" fill="#555555">图例： 绿=开始/结束 · 蓝=业务步骤 · 黄=判断 · 红虚线=异常</text>
+<text x="40" y="1204" font-size="10" fill="#888888">生成：business-process-analysis · 2026-11-27 · model cb8cb67e4b37078b · 可手动编辑</text>
+</svg>
